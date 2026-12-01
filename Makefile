@@ -54,9 +54,14 @@ ifdef SNAP_FIPS_BUILD
 
 	# If we are doing a fips build, make sure updates are enabled
 	# and we export that to the hooks
+	# Launchpad replaces ubuntu.sources with lp-buildd.sources.
+	sources=/etc/apt/sources.list.d/lp-buildd.sources; \
+	if [ ! -r "$$sources" ]; then \
+		sources=/etc/apt/sources.list.d/ubuntu.sources; \
+	fi; \
 	awk -v RS= -v codename="$(CODENAME)" \
 		'gsub(codename "-security", codename "-updates") { printf "\n%s\n", $$0 }' \
-		/etc/apt/sources.list.d/ubuntu.sources >> $(DESTDIR)/etc/apt/sources.list.d/ubuntu.sources;
+		"$$sources" >> $(DESTDIR)/etc/apt/sources.list.d/ubuntu.sources;
 endif
 	mkdir -p $(DESTDIR)/install-data
 	# customize
