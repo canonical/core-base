@@ -378,6 +378,7 @@ parts:
     build-packages:
       - shellcheck
       - distro-info
+      - libcap2-bin
     override-prime: |
       craftctl default
 

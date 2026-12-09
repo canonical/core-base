@@ -34,3 +34,12 @@ for CHKPWD in usr/sbin/unix_chkpwd usr/sbin/pam_extrausers_chkpwd; do
         exit 1
     fi
 done
+
+# Verify that ping has the file capability set by the iputils-ping postinst
+CAPS="$(getcap usr/bin/ping)"
+if [ "$CAPS" != "usr/bin/ping cap_net_raw=ep" ]; then
+    echo "The capabilities of usr/bin/ping are incorrect."
+    echo "Expected: usr/bin/ping cap_net_raw=ep"
+    echo "Actual: $CAPS"
+    exit 1
+fi
