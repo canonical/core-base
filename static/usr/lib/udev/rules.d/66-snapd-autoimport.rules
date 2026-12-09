@@ -5,6 +5,10 @@ KERNEL=="ram*", GOTO="snapd_autoimport_end"
 
 # Only care about disk and partition of removable disks
 ATTR{removable}=="1", ENV{SNAPD_DISK_REMOVABLE}="1"
+# MMC never sets the block-level flag, so check the card device instead:
+# it is "fixed" only if its host controller is declared non-removable, as
+# eMMC controllers usually are, and "removable" otherwise.
+SUBSYSTEMS=="mmc", ATTRS{removable}=="removable", ENV{SNAPD_DISK_REMOVABLE}="1"
 ENV{DEVTYPE}=="partition", IMPORT{parent}="SNAPD_DISK_REMOVABLE"
 ENV{SNAPD_DISK_REMOVABLE}!="1", GOTO="snapd_autoimport_end"
 
