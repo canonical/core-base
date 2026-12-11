@@ -15,3 +15,8 @@ chmod 640 etc/shadow etc/gshadow
 # Same for the chkpwd helpers, match group and setgid
 chown root:shadow usr/sbin/unix_chkpwd usr/sbin/pam_extrausers_chkpwd
 chmod 2755 usr/sbin/unix_chkpwd usr/sbin/pam_extrausers_chkpwd
+
+# Chisel does not run maintainer scripts, so apply the file capability that the
+# iputils-ping postinst sets. Without it non-root users can only ping when their
+# group is in net.ipv4.ping_group_range of the host.
+setcap cap_net_raw+ep usr/bin/ping
