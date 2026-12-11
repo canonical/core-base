@@ -17,6 +17,13 @@ install:
 
 	# copy static files verbatim
 	/bin/cp -a static/* $(DESTDIR)
+	# git only tracks the executable bit, so the modes of the copied
+	# static files depend on the umask used for the checkout. Normalize
+	# them to what git records to keep the build reproducible. Top-level
+	# dot entries are skipped as the static/* glob above does not copy them.
+	find static -mindepth 1 -path 'static/.*' -prune -o -type d -printf '%P\0' | (cd $(DESTDIR) && xargs -0r chmod 0755)
+	find static -path 'static/.*' -prune -o -type f -perm /111 -printf '%P\0' | (cd $(DESTDIR) && xargs -0r chmod 0755)
+	find static -path 'static/.*' -prune -o -type f ! -perm /111 -printf '%P\0' | (cd $(DESTDIR) && xargs -0r chmod 0644)
 
 	# since recently we're also missing some /dev files that might be
 	# useful during build - make sure they're there
