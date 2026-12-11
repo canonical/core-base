@@ -210,6 +210,7 @@ PACKAGES=(
     less
     libengine-pkcs11-openssl
     libnss-extrausers
+    libnss-systemd
     libopts25
     libp11-3t64
     libpam-modules
