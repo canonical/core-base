@@ -68,6 +68,7 @@ apt install --no-install-recommends -y \
     systemd-sysv \
     finalrd \
     libnss-extrausers \
+    libnss-systemd \
     libpam-systemd \
     libpam-modules \
     libpam-pwquality \
