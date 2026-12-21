@@ -33,9 +33,10 @@ ShowDelay=0
 DeviceTimeout=8
 EOF
 
-# Leave only the font used by ubuntu-core theme
+# Leave only the fonts used by ubuntu-core theme
 rm -rf /usr/share/fonts/truetype/dejavu/
 cp '/usr/share/fonts/truetype/ubuntu/Ubuntu[wdth,wght].ttf' /usr/share/fonts/Plymouth.ttf
+cp '/usr/share/fonts/truetype/ubuntu/UbuntuMono[wght].ttf' /usr/share/fonts/Plymouth-monospace.ttf
 rm -rf /usr/share/fonts/truetype/ubuntu/
 
 # We pull by "Wants" instead, so these units are not run unless plymouth-start is
